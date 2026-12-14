@@ -58,7 +58,9 @@ jobs:
           echo "checksum=${staging}.tar.gz.sha256" >> "$GITHUB_OUTPUT"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3
+        # Pinned to a commit: this job has contents: write and publishes the
+        # tarball users install. Bump the SHA on purpose, not by tag drift.
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           generate_release_notes: true
           # Tags carrying a prerelease component (e.g. v0.5.0-rc.1) are published
